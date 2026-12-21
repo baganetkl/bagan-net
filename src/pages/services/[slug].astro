@@ -8,13 +8,8 @@ export function getStaticPaths() {
     { slug: "visa-pass", title: "Visa & Pass Information", description: "General information and enquiry support.", body: "Visa and pass requirements are set by the relevant authorities and may change. We can discuss general enquiry options, but eligibility and approvals are decided only by the authorities." },
     { slug: "passport", title: "Passport Services", description: "Enquiries about passport-related assistance.", body: "Contact our team to ask about the general process and current availability. Passport issuance and decisions remain with the relevant government authority." }
   ];
-
-  return services.map((service) => ({
-    params: { slug: service.slug },
-    props: { service }
-  }));
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
-
 const { service } = Astro.props;
 const isFlights = service.slug === "air-tickets";
 ---
@@ -42,10 +37,15 @@ const isFlights = service.slug === "air-tickets";
     .flight-span-2{grid-column:span 2}
     .flight-section-title{font-size:1.05rem;margin:26px 0 16px;color:#1e3028}
     .flight-submit{border:0;border-radius:8px;background:#1e3028;color:#fff;padding:15px 24px;font:inherit;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
-    .flight-submit:hover{background:#30483c}
+    .flight-submit:disabled{opacity:.65;cursor:wait}
     .flight-note{font-size:.82rem;line-height:1.7;color:#707b73;margin-top:18px}
+    .flight-status{padding:12px 14px;border-radius:8px;margin-top:16px;line-height:1.5}
+    .flight-status[hidden]{display:none}
+    .flight-status.success{background:#e8f4eb;color:#205b32}
+    .flight-status.error{background:#fff0ed;color:#8a2c1c}
     .flight-contact{text-align:center;margin-top:22px;color:#667169;font-size:.9rem}
     .flight-contact a{color:#8b6a2f;font-weight:700}
+    .flight-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
     @media(max-width:700px){.flight-page{padding:30px 5vw 55px}.flight-grid{grid-template-columns:1fr 1fr}.flight-span-2{grid-column:span 2}}
     @media(max-width:430px){.flight-grid{grid-template-columns:1fr}.flight-span-2{grid-column:span 1}.flight-panel{padding:18px}}
   </style>}
@@ -70,8 +70,8 @@ const isFlights = service.slug === "air-tickets";
             <label><input type="radio" name="tripType" value="Multi-city" /> Multi-city / Other</label>
           </div>
           <div class="flight-grid">
-            <div class="flight-field"><label for="origin">From</label><input id="origin" name="origin" placeholder="City or airport" required /></div>
-            <div class="flight-field"><label for="destination">To</label><input id="destination" name="destination" placeholder="City or airport" required /></div>
+            <div class="flight-field"><label for="origin">From</label><input id="origin" name="origin" placeholder="City or airport" maxlength="100" required /></div>
+            <div class="flight-field"><label for="destination">To</label><input id="destination" name="destination" placeholder="City or airport" maxlength="100" required /></div>
             <div class="flight-field"><label for="depart">Departure date</label><input id="depart" name="depart" type="date" required /></div>
             <div class="flight-field" id="return-field"><label for="return">Return date</label><input id="return" name="return" type="date" /></div>
             <div class="flight-field"><label for="adults">Adults (12+)</label><select id="adults" name="adults"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
@@ -81,13 +81,15 @@ const isFlights = service.slug === "air-tickets";
           </div>
           <h2 class="flight-section-title">Your contact details</h2>
           <div class="flight-grid">
-            <div class="flight-field"><label for="customer">Full name</label><input id="customer" name="customer" autocomplete="name" required /></div>
-            <div class="flight-field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
-            <div class="flight-field"><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" required /></div>
-            <div class="flight-field"><label for="airline">Preferred airline (optional)</label><input id="airline" name="airline" placeholder="Any airline" /></div>
-            <div class="flight-field flight-span-2"><label for="notes">Additional requests (optional)</label><textarea id="notes" name="notes" rows="3" placeholder="Preferred flight time or other requests"></textarea></div>
+            <div class="flight-field"><label for="customer">Full name</label><input id="customer" name="customer" autocomplete="name" maxlength="120" required /></div>
+            <div class="flight-field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required /></div>
+            <div class="flight-field"><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required /></div>
+            <div class="flight-field"><label for="airline">Preferred airline (optional)</label><input id="airline" name="airline" maxlength="100" placeholder="Any airline" /></div>
+            <div class="flight-field flight-span-2"><label for="notes">Additional requests (optional)</label><textarea id="notes" name="notes" rows="3" maxlength="1000" placeholder="Preferred flight time or other requests"></textarea></div>
           </div>
-          <button class="flight-submit" type="submit">Send flight booking request</button>
+          <div class="flight-honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+          <button class="flight-submit" id="flight-submit" type="submit">Send flight booking request</button>
+          <p class="flight-status" id="flight-status" role="status" aria-live="polite" hidden></p>
           <p class="flight-note">This is a booking enquiry, not a confirmed reservation or ticket. BaganNet will check availability and contact you with a quotation. Do not enter passport numbers, payment card details or other sensitive identity information in this form.</p>
         </form>
         <p class="flight-contact">Need help? Email <a href="mailto:contact@baganet.online">contact@baganet.online</a></p>
@@ -98,38 +100,46 @@ const isFlights = service.slug === "air-tickets";
       const tripRadios = document.querySelectorAll('input[name="tripType"]');
       const returnField = document.getElementById('return-field');
       const returnInput = document.getElementById('return');
+      const statusBox = document.getElementById('flight-status');
+      const submitButton = document.getElementById('flight-submit');
+
       tripRadios.forEach((radio) => radio.addEventListener('change', () => {
         const isReturn = document.querySelector('input[name="tripType"]:checked').value === 'Return';
         returnField.hidden = !isReturn;
         returnInput.required = isReturn;
       }));
-      flightForm.addEventListener('submit', (event) => {
+
+      flightForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!flightForm.reportValidity()) return;
-        const data = new FormData(flightForm);
-        const subject = 'BaganNet Flight Booking Request';
-        const lines = [
-          'New flight booking request',
-          '',
-          'Trip type: ' + data.get('tripType'),
-          'From: ' + data.get('origin'),
-          'To: ' + data.get('destination'),
-          'Departure: ' + data.get('depart'),
-          'Return: ' + (data.get('return') || 'Not applicable'),
-          'Adults: ' + data.get('adults'),
-          'Children: ' + data.get('children'),
-          'Infants: ' + data.get('infants'),
-          'Cabin: ' + data.get('cabin'),
-          'Preferred airline: ' + (data.get('airline') || 'No preference'),
-          '',
-          'Customer name: ' + data.get('customer'),
-          'Customer email: ' + data.get('email'),
-          'Phone / WhatsApp: ' + data.get('phone'),
-          'Additional requests: ' + (data.get('notes') || 'None'),
-          '',
-          'Please contact the customer with availability and fare details.'
-        ];
-        window.location.href = 'mailto:contact@baganet.online?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Sending request...';
+        statusBox.hidden = true;
+        statusBox.className = 'flight-status';
+
+        const payload = Object.fromEntries(new FormData(flightForm).entries());
+        try {
+          const response = await fetch('/api/flight-request', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (!response.ok || !result.ok) throw new Error(result.error || 'Unable to send your request.');
+          statusBox.textContent = 'Your flight request has been sent to BaganNet. Our team will contact you after checking availability and fares.';
+          statusBox.classList.add('success');
+          flightForm.reset();
+          returnField.hidden = false;
+          returnInput.required = false;
+        } catch (error) {
+          statusBox.textContent = error instanceof Error ? error.message : 'Unable to send your request. Please email contact@baganet.online.';
+          statusBox.classList.add('error');
+        } finally {
+          statusBox.hidden = false;
+          submitButton.disabled = false;
+          submitButton.textContent = 'Send flight booking request';
+        }
       });
     </script>
   ) : (
