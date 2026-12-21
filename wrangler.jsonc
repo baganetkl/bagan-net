@@ -7,3 +7,4 @@
     "directory": "./dist"
   },
   "observability": { "enabled": true }
+}
