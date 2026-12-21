@@ -1,0 +1,11 @@
+---
+const services = [
+ {slug:"air-tickets",title:"Air Tickets",description:"Flight enquiries and booking assistance.",body:"Contact our team with your departure city, destination, preferred travel dates and passenger count. Availability and fares are confirmed by the relevant airline or booking provider."},
+ {slug:"tours",title:"Tours & Travel",description:"Travel enquiries for Bagan and other destinations.",body:"Tell us your destination, travel dates, group size and interests. Itinerary options and availability can then be discussed with our team."},
+ {slug:"visa-pass",title:"Visa & Pass Information",description:"General information and enquiry support.",body:"Visa and pass requirements are set by the relevant authorities and may change. We can discuss general enquiry options, but eligibility and approvals are decided only by the authorities."},
+ {slug:"passport",title:"Passport Services",description:"Enquiries about passport-related assistance.",body:"Contact our team to ask about the general process and current availability. Passport issuance and decisions remain with the relevant government authority."}
+];
+export function getStaticPaths(){return services.map(s=>({params:{slug:s.slug},props:{service:s}}));}
+const {service}=Astro.props;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content={service.description}/><title>{service.title} | BaganNet</title><link rel="stylesheet" href="/styles/global.css"/></head><body><header class="site-header"><a class="brand" href="/">BAGAN<span>NET</span></a><nav><a href="/">Home</a><a href="/contact">Contact</a><a class="lang" href="/my">မြန်မာ</a></nav></header><main class="section legal"><p class="eyebrow">BAGANNET SERVICES</p><h1>{service.title}</h1><p>{service.description}</p><p>{service.body}</p><a class="button" href="/contact">Contact our team</a><p class="small-muted">Service availability, requirements, prices and outcomes must be confirmed before making arrangements.</p></main><footer><span>© {new Date().getFullYear()} BaganNet</span><a href="/legal">Legal information</a></footer></body></html>
