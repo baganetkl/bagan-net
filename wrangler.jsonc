@@ -1,4 +1,3 @@
-bun run build && npx wrangler deploy
 {
   "name": "bagan-net",
   "main": "./dist/_worker.js/index.js",
@@ -12,4 +11,3 @@ bun run build && npx wrangler deploy
     "enabled": true
   }
 }
-bun run build && npx wrangler deploy
