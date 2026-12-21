@@ -31,4 +31,66 @@ const pages={
 const key=Astro.params.slug||"";
 const data=pages[key]||["BaganNet Services","Contact our team for more information.","Please contact BaganNet to confirm current service availability and requirements.",""];
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content={data[1]}/><title>{data[0]} | BaganNet</title><link rel="stylesheet" href="/styles/global.css"/></head><body><header class="topbar"><div class="topline"><a href="tel:+60163449730">+60163449730</a><a href="mailto:contact@baganet.online">contact@baganet.online</a><div class="social"><a href="https://www.facebook.com/Bagannetmm">FB</a><a href="https://www.instagram.com/Bagannetmm">IG</a><a href="https://www.tiktok.com/@bagannet">TT</a></div><a href="/my">မြန်မာ</a></div><div class="navline"><a class="brand" href="/">BAGAN<span>NET</span></a><nav><a href="/">Home</a><a href="/airticket">Air Ticket</a><a href="/location">Tour</a><a href="/visa">Visa</a><a href="/passport">Passport</a><a href="/permit">Permit</a><a href="/contact">Contact</a><a href="/my">မြန်မာ</a></nav><button class="menu-toggle" onclick="document.querySelector('.navline nav').classList.toggle('open')">☰</button></div></header><main><section class="page-hero"><span class="eyebrow">BAGANNET · MALAYSIA & MYANMAR</span><h1>{data[0]}</h1><p>{data[1]}</p></section><article class="content-page"><p>{data[2]}</p>{data[3]&&<div class="notice"><b>Fees & costs</b><p>{data[3]}</p></div>}<div class="action-row"><a class="gold-btn" href="https://wa.me/60163449730">WhatsApp enquiry ↗</a><a class="outline-btn" href="/contact">Contact details</a></div><p class="disclaimer">Information is general and may change. Please verify current requirements, fees and eligibility with the relevant official authority before applying.</p></article></main><footer><div class="footer-bottom">© 2026 BaganNet. All rights reserved. · <a href="/legal">Legal</a> · <a href="/contact">Contact</a></div></footer><FaqAssistant />\n</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content={data[1]}/><title>{data[0]} | BaganNet</title><link rel="stylesheet" href="/styles/global.css"/>{key==="airticket"&&<style>
+.flight-box{max-width:980px;margin:30px auto;padding:clamp(18px,4vw,34px);background:#fff;border:1px solid #e4e8e5;border-radius:14px;box-shadow:0 10px 30px #17251f0d}
+.flight-box h2{margin:0 0 8px;color:#1e3028}.flight-help{color:#65716a;margin:0 0 22px;line-height:1.7}
+.flight-types{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:22px}.flight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.flight-field{display:grid;gap:7px;margin-bottom:15px}.flight-field label{font-size:.9rem;font-weight:700;color:#34433b}
+.flight-field input,.flight-field select,.flight-field textarea{width:100%;min-height:47px;padding:11px 12px;border:1px solid #d8dfda;border-radius:7px;background:#fff;font:inherit}
+.flight-field.full{grid-column:1/-1}.flight-send{width:100%;padding:14px;border:0;border-radius:8px;background:#1e3028;color:#fff;font:inherit;font-weight:700;cursor:pointer}.flight-send:disabled{opacity:.6}
+.flight-result{margin-top:14px;padding:12px;border-radius:7px}.flight-result[hidden]{display:none}.flight-result.ok{background:#e8f4eb;color:#205b32}.flight-result.bad{background:#fff0ed;color:#8a2c1c}
+.flight-small{font-size:.82rem;color:#707b73;line-height:1.7;margin-top:14px}
+@media(max-width:600px){.flight-grid{grid-template-columns:1fr}.flight-field.full{grid-column:auto}}
+</style>}</head><body><header class="topbar"><div class="topline"><a href="tel:+60163449730">+60163449730</a><a href="mailto:contact@baganet.online">contact@baganet.online</a><div class="social"><a href="https://www.facebook.com/Bagannetmm">FB</a><a href="https://www.instagram.com/Bagannetmm">IG</a><a href="https://www.tiktok.com/@bagannet">TT</a></div><a href="/my">မြန်မာ</a></div><div class="navline"><a class="brand" href="/">BAGAN<span>NET</span></a><nav><a href="/">Home</a><a href="/airticket">Air Ticket</a><a href="/location">Tour</a><a href="/visa">Visa</a><a href="/passport">Passport</a><a href="/permit">Permit</a><a href="/contact">Contact</a><a href="/my">မြန်မာ</a></nav><button class="menu-toggle" onclick="document.querySelector('.navline nav').classList.toggle('open')">☰</button></div></header><main><section class="page-hero"><span class="eyebrow">BAGANNET · MALAYSIA & MYANMAR</span><h1>{data[0]}</h1><p>{data[1]}</p></section><article class="content-page">{key==="airticket"?(
+<section class="flight-box">
+<h2>Flight Booking Request / လေယာဉ်လက်မှတ် စုံစမ်းရန်</h2>
+<p class="flight-help">Complete the details below and BaganNet will check availability and contact you with a fare quotation.<br/>အောက်ပါအချက်အလက်များ ဖြည့်သွင်းပါ။ လေယာဉ်လက်မှတ်ရရှိနိုင်မှုနှင့် ဈေးနှုန်းကို စစ်ဆေးပြီး BaganNet မှ ပြန်လည်ဆက်သွယ်ပါမည်။</p>
+<form id="legacy-flight-form">
+<div class="flight-types">
+<label><input type="radio" name="tripType" value="Return" checked/> Return / အသွားအပြန်</label>
+<label><input type="radio" name="tripType" value="One way"/> One way / အသွားတစ်ကြောင်း</label>
+<label><input type="radio" name="tripType" value="Multi-city"/> Multi-city / အခြားခရီးစဉ်</label>
+</div>
+<div class="flight-grid">
+<div class="flight-field"><label for="legacy-origin">From / ထွက်ခွာမည့်နေရာ</label><input id="legacy-origin" name="origin" placeholder="City or airport / မြို့ သို့မဟုတ် လေဆိပ်" maxlength="100" required/></div>
+<div class="flight-field"><label for="legacy-destination">To / သွားမည့်နေရာ</label><input id="legacy-destination" name="destination" placeholder="City or airport / မြို့ သို့မဟုတ် လေဆိပ်" maxlength="100" required/></div>
+<div class="flight-field"><label for="legacy-depart">Departure date / ထွက်ခွာမည့်ရက်</label><input id="legacy-depart" name="depart" type="date" required/></div>
+<div class="flight-field" id="legacy-return-wrap"><label for="legacy-return">Return date / ပြန်လာမည့်ရက်</label><input id="legacy-return" name="return" type="date" required/></div>
+<div class="flight-field"><label for="legacy-adults">Adults (12+) / လူကြီး</label><select id="legacy-adults" name="adults"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div class="flight-field"><label for="legacy-children">Children (2–11) / ကလေး</label><select id="legacy-children" name="children"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div class="flight-field"><label for="legacy-infants">Infants (under 2) / နှစ်နှစ်အောက်</label><select id="legacy-infants" name="infants"><option>0</option><option>1</option><option>2</option></select></div>
+<div class="flight-field"><label for="legacy-cabin">Cabin class / အတန်းအစား</label><select id="legacy-cabin" name="cabin"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select></div>
+<div class="flight-field"><label for="legacy-customer">Full name / အမည်</label><input id="legacy-customer" name="customer" autocomplete="name" maxlength="120" required/></div>
+<div class="flight-field"><label for="legacy-email">Email / အီးမေးလ်</label><input id="legacy-email" name="email" type="email" autocomplete="email" maxlength="254" required/></div>
+<div class="flight-field"><label for="legacy-phone">Phone / WhatsApp / ဖုန်း</label><input id="legacy-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required/></div>
+<div class="flight-field"><label for="legacy-airline">Preferred airline / လိုချင်သော လေကြောင်းလိုင်း (optional)</label><input id="legacy-airline" name="airline" maxlength="100"/></div>
+<div class="flight-field full"><label for="legacy-notes">Additional requests / အခြားတောင်းဆိုချက်များ</label><textarea id="legacy-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
+</div>
+<button class="flight-send" id="legacy-flight-send" type="submit">Send booking enquiry / စုံစမ်းမေးမြန်းမှု ပေးပို့ရန်</button>
+<p class="flight-result" id="legacy-flight-result" role="status" aria-live="polite" hidden></p>
+<p class="flight-small">This is an enquiry only, not a confirmed ticket. Fare and availability must be verified before payment. Do not enter passport numbers or payment card details here.<br/>ဤဖောင်သည် စုံစမ်းမေးမြန်းရန်သာဖြစ်ပြီး လက်မှတ်အတည်ပြုပြီးခြင်း မဟုတ်ပါ။ ငွေပေးချေမှုမပြုမီ ဈေးနှုန်းနှင့် နေရာရရှိမှုကို အတည်ပြုပါ။</p>
+</form>
+</section>
+):(<><p>{data[2]}</p>{data[3]&&<div class="notice"><b>Fees & costs</b><p>{data[3]}</p></div>}<div class="action-row"><a class="gold-btn" href="https://wa.me/60163449730">WhatsApp enquiry ↗</a><a class="outline-btn" href="/contact">Contact details</a></div><p class="disclaimer">Information is general and may change. Please verify current requirements, fees and eligibility with the relevant official authority before applying.</p></>)}</article>
+{key==="airticket"&&<script is:inline>
+const lf=document.getElementById('legacy-flight-form');
+const lr=document.getElementById('legacy-return');
+const lw=document.getElementById('legacy-return-wrap');
+const ls=document.getElementById('legacy-flight-send');
+const lb=document.getElementById('legacy-flight-result');
+document.querySelectorAll('#legacy-flight-form input[name="tripType"]').forEach(el=>el.addEventListener('change',()=>{
+ const show=document.querySelector('#legacy-flight-form input[name="tripType"]:checked').value==="Return";
+ lw.hidden=!show;lr.required=show;
+}));
+lf.addEventListener('submit',async e=>{
+ e.preventDefault();if(!lf.reportValidity())return;
+ ls.disabled=true;ls.textContent='Sending… / ပေးပို့နေသည်…';lb.hidden=true;
+ try{
+  const payload=Object.fromEntries(new FormData(lf).entries());
+  const res=await fetch('/api/flight-request',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+  const result=await res.json();if(!res.ok||!result.ok)throw new Error(result.error||'Unable to send / ပေးပို့မရပါ။');
+  lb.textContent='Request sent. BaganNet will contact you. / စုံစမ်းမေးမြန်းမှု ပေးပို့ပြီးပါပြီ။ BaganNet မှ ဆက်သွယ်ပါမည်။';lb.className='flight-result ok';lf.reset();lw.hidden=false;lr.required=true;
+ }catch(err){lb.textContent=(err&&err.message)||'Unable to send. Please contact us on WhatsApp. / ပေးပို့မရပါ။ WhatsApp မှ ဆက်သွယ်ပါ။';lb.className='flight-result bad';}
+ finally{lb.hidden=false;ls.disabled=false;ls.textContent='Send booking enquiry / စုံစမ်းမေးမြန်းမှု ပေးပို့ရန်';}
+});
+</script>}</main><footer><div class="footer-bottom">© 2026 BaganNet. All rights reserved. · <a href="/legal">Legal</a> · <a href="/contact">Contact</a></div></footer><FaqAssistant />\n</body></html>
