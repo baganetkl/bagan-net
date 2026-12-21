@@ -7,6 +7,13 @@
     "binding": "ASSETS",
     "directory": "./dist"
   },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "remote": true,
+      "allowed_sender_addresses": ["bookings@baganet.online"]
+    }
+  ],
   "observability": {
     "enabled": true
   }
