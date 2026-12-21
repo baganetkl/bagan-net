@@ -1,0 +1,28 @@
+---
+const services = [
+  { title: "Air Tickets", text: "Flight enquiries and booking assistance.", href: "/services/air-tickets" },
+  { title: "Tours & Travel", text: "Explore Bagan and travel destinations.", href: "/services/tours" },
+  { title: "Visa & Pass Services", text: "General information and enquiry support.", href: "/services/visa-pass" },
+  { title: "Passport Services", text: "Enquiries about passport-related assistance.", href: "/services/passport" }
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="BaganNet travel and general services in Malaysia and Myanmar." />
+  <title>BaganNet | Travel & General Services</title>
+  <link rel="stylesheet" href="/styles/global.css" />
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/">BAGAN<span>NET</span></a><nav><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="lang" href="/my">မြန်မာ</a></nav></header>
+  <main>
+    <section class="hero"><div class="hero-copy"><p class="eyebrow">TRAVEL · SERVICES · SUPPORT</p><h1>Connecting people<br/>with the right services.</h1><p>Travel and general-service enquiries across Malaysia and Myanmar.</p><a class="button" href="#contact">Contact BaganNet</a></div><div class="hero-art" role="img" aria-label="Abstract golden landscape illustration"><div class="sun"></div><div class="hill hill-one"></div><div class="hill hill-two"></div></div></section>
+    <section class="section" id="services"><p class="eyebrow">WHAT WE DO</p><h2>Our Services</h2><div class="service-grid">{services.map((s) => <a class="service-card" href={s.href}><span class="card-mark">✦</span><h3>{s.title}</h3><p>{s.text}</p><span class="more">Learn more ↗</span></a>)}</div></section>
+    <section class="section about" id="about"><p class="eyebrow">ABOUT BAGANNET</p><h2>Practical support.<br/>Clear information.</h2><p>BaganNet helps customers make enquiries about travel and general services. Service availability, requirements and outcomes depend on the relevant providers and authorities.</p></section>
+    <section class="contact" id="contact"><div><p class="eyebrow">GET IN TOUCH</p><h2>How can we help?</h2><p>Contact our team for service enquiries.</p></div><div class="contact-links"><a href="mailto:contact@baganet.online">contact@baganet.online</a><a href="https://wa.me/60163449730" target="_blank" rel="noopener noreferrer">WhatsApp: +60 16-344 9730 ↗</a><a href="https://www.facebook.com/Bagannetmm" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div></section>
+  </main>
+  <footer><span>© {new Date().getFullYear()} BaganNet</span><span>Independent travel & general services</span><a href="/legal">Legal information</a></footer>
+</body>
+</html>
