@@ -3,6 +3,7 @@
   "main": "./dist/_worker.js/index.js",
   "compatibility_date": "2026-12-21",
   "compatibility_flags": ["nodejs_compat"],
+  "ai": { "binding": "AI" },
   "assets": {
     "binding": "ASSETS",
     "directory": "./dist"
