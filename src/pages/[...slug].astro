@@ -1,5 +1,7 @@
 ---
 export const prerender=true;
+const routeKeys=["airticket","location","location/bagan","location/kualalumpur","tour/bagan","package","package/family","package/company","visa","visa/visit","visa/student","passport","permit","ep","pvp","rpt","pvte","pvte/manufacturing","pvte/construction","pvte/agriculture","pvte/plantation","about","contact","legal"];
+export function getStaticPaths(){return routeKeys.map(slug=>({params:{slug}}));}
 const pages={
 "airticket":["Air Ticket Booking","Send your journey details to request flight availability and a fare quotation.","Our team can assist with flight enquiries, route options and ticketing arrangements. A booking is confirmed only after availability, fare and payment are verified.","Flight ticket prices vary by airline, route, travel date and seat availability. Contact us for a current quotation."],
 "location":["Travel & Tour Destinations","Explore destinations in Myanmar, Malaysia and across Asia.","Browse local and Asian travel ideas, then contact BaganNet to discuss dates, group size and itinerary preferences.","Tour prices depend on itinerary, season, transport and accommodation."],
