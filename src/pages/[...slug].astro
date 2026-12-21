@@ -46,45 +46,45 @@ const data=pages[key]||["BaganNet Services","Contact our team for more informati
 @media(max-width:600px){.flight-grid{grid-template-columns:1fr}.flight-field.full{grid-column:auto}}
 </style>}</head><body><header class="topbar"><div class="topline"><a href="tel:+60163449730">+60163449730</a><a href="mailto:contact@baganet.online">contact@baganet.online</a><div class="social"><a href="https://www.facebook.com/Bagannetmm">FB</a><a href="https://www.instagram.com/Bagannetmm">IG</a><a href="https://www.tiktok.com/@bagannet">TT</a></div></div><div class="navline"><a class="brand" href="/">BAGAN<span>NET</span></a><nav><a href="/">Home</a><a href="/airticket">Air Ticket</a><a href="/location">Tour</a><a href="/visa">Visa</a><a href="/passport">Passport</a><a href="/permit">Permit</a><a href="/contact">Contact</a></nav><button class="menu-toggle" onclick="document.querySelector('.navline nav').classList.toggle('open')">☰</button></div></header><main><section class="page-hero"><span class="eyebrow">BAGANNET · MALAYSIA & MYANMAR</span><h1>{data[0]}</h1><p>{data[1]}</p></section><article class="content-page">{key==="airticket"?(
 <section class="flight-box">
-<h2>Flight Booking Request </h2>
-<p class="flight-help">Complete the details below and BaganNet will check availability and contact you with a fare quotation.<br/>     BaganNet  </p>
+<h2>Flight Booking Request</h2>
+<p class="flight-help">Complete the details below. Our team will check availability and contact you with a fare quotation.</p>
 <form id="legacy-flight-form">
-<div class="flight-types"><label><input type="radio" name="tripType" value="Return" checked/> Return </label><label><input type="radio" name="tripType" value="One way"/> One way </label><label><input type="radio" name="tripType" value="Multi-city"/> Multi-city </label></div>
+<div class="flight-types"><label><input type="radio" name="tripType" value="Return" checked/> Return</label><label><input type="radio" name="tripType" value="One way"/> One way</label><label><input type="radio" name="tripType" value="Multi-city"/> Multi-city</label></div>
 <div class="flight-grid">
-<div class="flight-field"><label for="legacy-origin">From </label><input id="legacy-origin" name="origin" placeholder="City or airport  " maxlength="100" required/></div>
-<div class="flight-field"><label for="legacy-destination">To </label><input id="legacy-destination" name="destination" placeholder="City or airport  " maxlength="100" required/></div>
-<div class="flight-field"><label for="legacy-depart">Departure date </label><input id="legacy-depart" name="depart" type="date" required/></div>
-<div class="flight-field" id="legacy-return-wrap"><label for="legacy-return">Return date </label><input id="legacy-return" name="return" type="date" required/></div>
-<div class="flight-field"><label for="legacy-adults">Adults (12+) </label><select id="legacy-adults" name="adults"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-<div class="flight-field"><label for="legacy-children">Children (2–11) </label><select id="legacy-children" name="children"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
-<div class="flight-field"><label for="legacy-infants">Infants (under 2) </label><select id="legacy-infants" name="infants"><option>0</option><option>1</option><option>2</option></select></div>
-<div class="flight-field"><label for="legacy-cabin">Cabin class </label><select id="legacy-cabin" name="cabin"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select></div>
-<div class="flight-field"><label for="legacy-customer">Full name </label><input id="legacy-customer" name="customer" autocomplete="name" maxlength="120" required/></div>
-<div class="flight-field"><label for="legacy-email">Email </label><input id="legacy-email" name="email" type="email" autocomplete="email" maxlength="254" required/></div>
-<div class="flight-field"><label for="legacy-phone">Phone WhatsApp </label><input id="legacy-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required/></div>
+<div class="flight-field"><label for="legacy-origin">From</label><input id="legacy-origin" name="origin" placeholder="City or airport" maxlength="100" required/></div>
+<div class="flight-field"><label for="legacy-destination">To</label><input id="legacy-destination" name="destination" placeholder="City or airport" maxlength="100" required/></div>
+<div class="flight-field"><label for="legacy-depart">Departure date</label><input id="legacy-depart" name="depart" type="date" required/></div>
+<div class="flight-field" id="legacy-return-wrap"><label for="legacy-return">Return date</label><input id="legacy-return" name="return" type="date" required/></div>
+<div class="flight-field"><label for="legacy-adults">Adults (12+)</label><select id="legacy-adults" name="adults"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div class="flight-field"><label for="legacy-children">Children (2–11)</label><select id="legacy-children" name="children"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div class="flight-field"><label for="legacy-infants">Infants (under 2)</label><select id="legacy-infants" name="infants"><option>0</option><option>1</option><option>2</option></select></div>
+<div class="flight-field"><label for="legacy-cabin">Cabin class</label><select id="legacy-cabin" name="cabin"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select></div>
+<div class="flight-field"><label for="legacy-customer">Full name</label><input id="legacy-customer" name="customer" autocomplete="name" maxlength="120" required/></div>
+<div class="flight-field"><label for="legacy-email">Email</label><input id="legacy-email" name="email" type="email" autocomplete="email" maxlength="254" required/></div>
+<div class="flight-field"><label for="legacy-phone">Phone / WhatsApp</label><input id="legacy-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required/></div>
 <div class="flight-field"><label for="legacy-airline">Preferred airline (optional)</label><input id="legacy-airline" name="airline" maxlength="100"/></div>
-<div class="flight-field full"><label for="legacy-notes">Additional requests </label><textarea id="legacy-notes" name="notes" rows="3" maxlength="1000"></textarea></div></div>
+<div class="flight-field full"><label for="legacy-notes">Additional requests</label><textarea id="legacy-notes" name="notes" rows="3" maxlength="1000"></textarea></div></div>
 <button class="flight-send" id="legacy-flight-send" type="submit">Send booking enquiry </button><p class="flight-result" id="legacy-flight-result" role="status" aria-live="polite" hidden></p>
-<p class="flight-small">This is an enquiry only, not a confirmed ticket. Fare and availability must be verified before payment.<br/>   </p></form></section>
+<p class="flight-small">This is an enquiry only, not a confirmed ticket. Fare and availability must be verified before payment.</p></form></section>
 ):(["location","location/bagan","location/kualalumpur","tour/bagan","package","package/family","package/company"].includes(key)?(
 <section class="tour-wrap">
-<div class="tour-intro"><span class="tour-pill">BAGANNET TRAVEL ·  </span><h2>Discover More, Travel Better  </h2>
+<div class="tour-intro"><span class="tour-pill">BAGANNET TRAVEL</span><h2>Discover More, Travel Better</h2><p>Explore destinations in Myanmar, Malaysia and across Asia. Tell us your dates, group size and interests so our team can discuss suitable travel arrangements.</p>
 <p>Explore Myanmar, Malaysia and selected destinations in Asia with travel arrangements discussed around your dates, group size and interests.</p>
 <p>       BaganNet  </p></div>
 <h2>Destinations </h2>
 <div class="tour-grid">
-<div class="tour-card"><span class="tour-pill">MYANMAR · </span><h3>Bagan </h3><p>Explore ancient temples, pagodas, local culture and memorable landscapes.</p><p>   </p><a href="/tour/bagan">Explore Bagan →</a></div>
-<div class="tour-card"><span class="tour-pill">MALAYSIA · </span><h3>Kuala Lumpur </h3><p>Discover city landmarks, cultural areas, shopping and local food experiences.</p><p>    </p><a href="/location/kualalumpur">Explore Kuala Lumpur →</a></div>
-<div class="tour-card"><span class="tour-pill">ASIA · </span><h3>Custom Trips </h3><p>Ask us about a trip plan based on your preferred destination and schedule.</p><p>    </p><a href="/contact">Ask BaganNet →</a></div>
+<div class="tour-card"><span class="tour-pill">MYANMAR</span><h3>Bagan</h3><p>Explore ancient temples, pagodas, local culture and memorable landscapes.</p><a href="/tour/bagan">Explore Bagan →</a></div>
+<div class="tour-card"><span class="tour-pill">MALAYSIA</span><h3>Kuala Lumpur</h3><p>Discover city landmarks, cultural areas, shopping and local food experiences.</p><p>    </p><a href="/location/kualalumpur">Explore Kuala Lumpur →</a></div>
+<div class="tour-card"><span class="tour-pill">ASIA</span><h3>Custom Trips</h3><p>Ask us about a trip plan based on your preferred destination and schedule.</p><p>    </p><a href="/contact">Ask BaganNet →</a></div>
 </div>
 <h2>Travel arrangements </h2>
 <div class="tour-grid">
-<div class="tour-card"><h3>Family Tours </h3><p>Travel planning for families, with itinerary and arrangements discussed to suit the group.</p><p>    </p><a href="/package/family">Family enquiry →</a></div>
-<div class="tour-card"><h3>Group & Company </h3><p>Discuss group outings, company trips, transport and itinerary coordination.</p><p>    </p><a href="/package/company">Group enquiry →</a></div>
-<div class="tour-card"><h3>Custom Package Package</h3><p>Tell us your dates, destination, traveller count and preferred activities.</p><p>     </p><a href="https://wa.me/60163449730?text=Hello%20BaganNet%2C%20I%20would%20like%20to%20enquire%20about%20a%20tour.%20%20BaganNet%2C%20%20">Enquire on WhatsApp WhatsApp  </a></div>
+<div class="tour-card"><h3>Family Tours</h3><p>Travel planning for families, with itinerary and arrangements discussed to suit the group.</p><p>    </p><a href="/package/family">Family tour enquiry →</a></div>
+<div class="tour-card"><h3>Group & Company Tours</h3><p>Discuss group outings, company trips, transport and itinerary coordination.</p><p>    </p><a href="/package/company">Group tour enquiry →</a></div>
+<div class="tour-card"><h3>Custom Travel Packages</h3><p>Tell us your dates, destination, traveller count and preferred activities.</p><p>     </p><a href="https://wa.me/60163449730?text=Hello%20BaganNet%2C%20I%20would%20like%20to%20enquire%20about%20a%20tour.">Enquire on WhatsApp</a></div>
 </div>
-<div class="tour-cta"><h2>Plan your next trip with BaganNet BaganNet  </h2><p>Send your destination, travel dates and number of travellers. Our team will discuss availability and a suitable quotation.</p><p>       </p><a href="https://wa.me/60163449730?text=Hello%20BaganNet%2C%20I%20want%20to%20plan%20a%20tour.%20%20BaganNet%2C%20%20">WhatsApp Booking Enquiry WhatsApp  </a></div>
-<p class="flight-small">Tour prices and availability depend on destination, season, group size and selected services. A booking is confirmed only after arrangements and payment are verified.<br/>          Booking </p>
+<div class="tour-cta"><h2>Plan Your Next Trip with BaganNet</h2><p>Send your destination, travel dates and number of travellers. Our team will discuss availability and a suitable quotation.</p><a href="https://wa.me/60163449730?text=Hello%20BaganNet%2C%20I%20want%20to%20plan%20a%20tour.">WhatsApp Booking Enquiry</a></div>
+<p class="flight-small">Tour prices and availability depend on destination, season, group size and selected services. A booking is confirmed only after arrangements and payment are verified.</p>
 </section>
 ):(<><p>{data[2]}</p>{data[3]&&<div class="notice"><b>Fees & costs</b><p>{data[3]}</p></div>}<div class="action-row"><a class="gold-btn" href="https://wa.me/60163449730">WhatsApp enquiry ↗</a><a class="outline-btn" href="/contact">Contact details</a></div><p class="disclaimer">Information is general and may change. Please verify current requirements, fees and eligibility with the relevant official authority before applying.</p></>)}</article>
 {key==="airticket"&&<script is:inline>
