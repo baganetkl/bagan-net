@@ -31,7 +31,10 @@ const pages={
 const key=Astro.params.slug||"";
 const data=pages[key]||["BaganNet Services","Contact our team for more information.","Please contact BaganNet to confirm current service availability and requirements.",""];
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content={data[1]}/><title>{data[0]} | BaganNet</title><link rel="stylesheet" href="/styles/global.css"/>{key==="airticket"&&<style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content={data[1]}/><title>{data[0]} | BaganNet</title><link rel="stylesheet" href="/styles/global.css"/>{["location","location/bagan","location/kualalumpur","tour/bagan","package","package/family","package/company"].includes(key)&&<style>
+.tour-wrap{max-width:1080px;margin:28px auto;padding:0 18px 34px}.tour-intro{background:#f5f3ec;border-radius:14px;padding:26px;margin-bottom:24px}.tour-intro h2,.tour-card h3{color:#23382e;margin:0 0 10px}.tour-intro p,.tour-card p{line-height:1.75;color:#536159;margin:8px 0}.tour-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}.tour-card{border:1px solid #e2e7e2;border-radius:12px;padding:20px;background:#fff}.tour-card a{display:inline-block;margin-top:10px;color:#765a16;font-weight:700;text-decoration:none}.tour-pill{display:inline-block;background:#e9e3d1;color:#55451f;padding:5px 10px;border-radius:30px;font-size:.8rem;margin-bottom:12px}.tour-cta{background:#23382e;color:#fff;padding:25px;border-radius:14px;margin-top:24px}.tour-cta h2{margin:0 0 8px}.tour-cta p{line-height:1.7}.tour-cta a{display:inline-block;background:#d9b85c;color:#1e2c24;padding:12px 18px;border-radius:7px;text-decoration:none;font-weight:700;margin-top:8px}
+@media(max-width:760px){.tour-grid{grid-template-columns:1fr}.tour-intro{padding:20px}}
+</style>}</head>{key==="airticket"&&<style>
 .flight-box{max-width:980px;margin:30px auto;padding:clamp(18px,4vw,34px);background:#fff;border:1px solid #e4e8e5;border-radius:14px;box-shadow:0 10px 30px #17251f0d}
 .flight-box h2{margin:0 0 8px;color:#1e3028}.flight-help{color:#65716a;margin:0 0 22px;line-height:1.7}
 .flight-types{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:22px}.flight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
@@ -46,11 +49,7 @@ const data=pages[key]||["BaganNet Services","Contact our team for more informati
 <h2>Flight Booking Request / လေယာဉ်လက်မှတ် စုံစမ်းရန်</h2>
 <p class="flight-help">Complete the details below and BaganNet will check availability and contact you with a fare quotation.<br/>အောက်ပါအချက်အလက်များ ဖြည့်သွင်းပါ။ လေယာဉ်လက်မှတ်ရရှိနိုင်မှုနှင့် ဈေးနှုန်းကို စစ်ဆေးပြီး BaganNet မှ ပြန်လည်ဆက်သွယ်ပါမည်။</p>
 <form id="legacy-flight-form">
-<div class="flight-types">
-<label><input type="radio" name="tripType" value="Return" checked/> Return / အသွားအပြန်</label>
-<label><input type="radio" name="tripType" value="One way"/> One way / အသွားတစ်ကြောင်း</label>
-<label><input type="radio" name="tripType" value="Multi-city"/> Multi-city / အခြားခရီးစဉ်</label>
-</div>
+<div class="flight-types"><label><input type="radio" name="tripType" value="Return" checked/> Return / အသွားအပြန်</label><label><input type="radio" name="tripType" value="One way"/> One way / အသွားတစ်ကြောင်း</label><label><input type="radio" name="tripType" value="Multi-city"/> Multi-city / အခြားခရီးစဉ်</label></div>
 <div class="flight-grid">
 <div class="flight-field"><label for="legacy-origin">From / ထွက်ခွာမည့်နေရာ</label><input id="legacy-origin" name="origin" placeholder="City or airport / မြို့ သို့မဟုတ် လေဆိပ်" maxlength="100" required/></div>
 <div class="flight-field"><label for="legacy-destination">To / သွားမည့်နေရာ</label><input id="legacy-destination" name="destination" placeholder="City or airport / မြို့ သို့မဟုတ် လေဆိပ်" maxlength="100" required/></div>
@@ -63,13 +62,29 @@ const data=pages[key]||["BaganNet Services","Contact our team for more informati
 <div class="flight-field"><label for="legacy-customer">Full name / အမည်</label><input id="legacy-customer" name="customer" autocomplete="name" maxlength="120" required/></div>
 <div class="flight-field"><label for="legacy-email">Email / အီးမေးလ်</label><input id="legacy-email" name="email" type="email" autocomplete="email" maxlength="254" required/></div>
 <div class="flight-field"><label for="legacy-phone">Phone / WhatsApp / ဖုန်း</label><input id="legacy-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required/></div>
-<div class="flight-field"><label for="legacy-airline">Preferred airline / လိုချင်သော လေကြောင်းလိုင်း (optional)</label><input id="legacy-airline" name="airline" maxlength="100"/></div>
-<div class="flight-field full"><label for="legacy-notes">Additional requests / အခြားတောင်းဆိုချက်များ</label><textarea id="legacy-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
+<div class="flight-field"><label for="legacy-airline">Preferred airline / လေကြောင်းလိုင်း (optional)</label><input id="legacy-airline" name="airline" maxlength="100"/></div>
+<div class="flight-field full"><label for="legacy-notes">Additional requests / အခြားတောင်းဆိုချက်များ</label><textarea id="legacy-notes" name="notes" rows="3" maxlength="1000"></textarea></div></div>
+<button class="flight-send" id="legacy-flight-send" type="submit">Send booking enquiry / စုံစမ်းမေးမြန်းမှု ပေးပို့ရန်</button><p class="flight-result" id="legacy-flight-result" role="status" aria-live="polite" hidden></p>
+<p class="flight-small">This is an enquiry only, not a confirmed ticket. Fare and availability must be verified before payment.<br/>ဤဖောင်သည် စုံစမ်းမေးမြန်းရန်သာဖြစ်ပြီး လက်မှတ်အတည်ပြုပြီးခြင်း မဟုတ်ပါ။</p></form></section>
+):(["location","location/bagan","location/kualalumpur","tour/bagan","package","package/family","package/company"].includes(key)?(
+<section class="tour-wrap">
+<div class="tour-intro"><span class="tour-pill">BAGANNET TRAVEL · ပုဂံနက် ခရီးသွားဝန်ဆောင်မှု</span><h2>Discover More, Travel Better / ခရီးသစ်များကို အဆင်ပြေစွာ လေ့လာလိုက်ပါ</h2>
+<p>Explore Myanmar, Malaysia and selected destinations in Asia with travel arrangements discussed around your dates, group size and interests.</p>
+<p>မြန်မာနိုင်ငံ၊ မလေးရှားနိုင်ငံနှင့် အာရှဒေသရှိ ခရီးစဉ်များကို သင့်ခရီးသွားမည့်ရက်၊ လူဦးရေနှင့် စိတ်ဝင်စားမှုအလိုက် BaganNet နှင့် တိုင်ပင်စီစဉ်နိုင်ပါသည်။</p></div>
+<h2>Destinations / ခရီးစဉ်ဒေသများ</h2>
+<div class="tour-grid">
+<div class="tour-card"><span class="tour-pill">MYANMAR · မြန်မာ</span><h3>Bagan / ပုဂံ</h3><p>Explore ancient temples, pagodas, local culture and memorable landscapes.</p><p>ရှေးဟောင်းဘုရားစေတီများ၊ ဒေသခံယဉ်ကျေးမှုနှင့် သဘာဝရှုခင်းများကို လေ့လာနိုင်ပါသည်။</p><a href="/tour/bagan">Explore Bagan / ပုဂံခရီးစဉ် →</a></div>
+<div class="tour-card"><span class="tour-pill">MALAYSIA · မလေးရှား</span><h3>Kuala Lumpur / ကွာလာလမ်ပူ</h3><p>Discover city landmarks, cultural areas, shopping and local food experiences.</p><p>မြို့ပြအထင်ကရနေရာများ၊ ယဉ်ကျေးမှုဒေသများ၊ ဈေးဝယ်ခြင်းနှင့် ဒေသအစားအစာများကို လေ့လာနိုင်ပါသည်။</p><a href="/location/kualalumpur">Explore Kuala Lumpur / ကွာလာလမ်ပူ →</a></div>
+<div class="tour-card"><span class="tour-pill">ASIA · အာရှ</span><h3>Custom Trips / စိတ်ကြိုက်ခရီးစဉ်</h3><p>Ask us about a trip plan based on your preferred destination and schedule.</p><p>သင်ရွေးချယ်ထားသော နေရာနှင့် အချိန်ဇယားအလိုက် စိတ်ကြိုက်ခရီးစဉ်ကို မေးမြန်းနိုင်ပါသည်။</p><a href="/contact">Ask BaganNet / ဆက်သွယ်မေးမြန်းရန် →</a></div>
 </div>
-<button class="flight-send" id="legacy-flight-send" type="submit">Send booking enquiry / စုံစမ်းမေးမြန်းမှု ပေးပို့ရန်</button>
-<p class="flight-result" id="legacy-flight-result" role="status" aria-live="polite" hidden></p>
-<p class="flight-small">This is an enquiry only, not a confirmed ticket. Fare and availability must be verified before payment. Do not enter passport numbers or payment card details here.<br/>ဤဖောင်သည် စုံစမ်းမေးမြန်းရန်သာဖြစ်ပြီး လက်မှတ်အတည်ပြုပြီးခြင်း မဟုတ်ပါ။ ငွေပေးချေမှုမပြုမီ ဈေးနှုန်းနှင့် နေရာရရှိမှုကို အတည်ပြုပါ။</p>
-</form>
+<h2>Travel arrangements / ခရီးစဉ်စီစဉ်မှု</h2>
+<div class="tour-grid">
+<div class="tour-card"><h3>Family Tours / မိသားစုခရီးစဉ်</h3><p>Travel planning for families, with itinerary and arrangements discussed to suit the group.</p><p>မိသားစုဝင်များ၏ လိုအပ်ချက်နှင့် ကိုက်ညီမည့် ခရီးစဉ်အစီအစဉ်များကို တိုင်ပင်နိုင်ပါသည်။</p><a href="/package/family">Family enquiry / မိသားစုခရီးစဉ် →</a></div>
+<div class="tour-card"><h3>Group & Company / အဖွဲ့လိုက်နှင့် ကုမ္ပဏီခရီးစဉ်</h3><p>Discuss group outings, company trips, transport and itinerary coordination.</p><p>အဖွဲ့လိုက်လည်ပတ်မှု၊ ကုမ္ပဏီခရီးစဉ်၊ သယ်ယူပို့ဆောင်ရေးနှင့် ခရီးစဉ်အစီအစဉ်များကို ဆွေးနွေးနိုင်ပါသည်။</p><a href="/package/company">Group enquiry / အဖွဲ့လိုက်မေးမြန်းရန် →</a></div>
+<div class="tour-card"><h3>Custom Package / စိတ်ကြိုက် Package</h3><p>Tell us your dates, destination, traveller count and preferred activities.</p><p>ခရီးသွားမည့်ရက်၊ နေရာ၊ လူဦးရေနှင့် လုပ်ဆောင်လိုသည့် အစီအစဉ်များကို ပြောပြပါ။</p><a href="https://wa.me/60163449730?text=Hello%20BaganNet%2C%20I%20would%20like%20to%20enquire%20about%20a%20tour.%20မင်္ဂလာပါ%20BaganNet%2C%20ခရီးစဉ်အကြောင်း%20မေးမြန်းလိုပါသည်။">Enquire on WhatsApp / WhatsApp မှ မေးမြန်းရန်</a></div>
+</div>
+<div class="tour-cta"><h2>Plan your next trip with BaganNet / BaganNet နှင့် ခရီးစဉ်စီစဉ်ပါ</h2><p>Send your destination, travel dates and number of travellers. Our team will discuss availability and a suitable quotation.</p><p>သွားလိုသည့်နေရာ၊ ခရီးသွားမည့်ရက်နှင့် လူဦးရေကို ပေးပို့ပါ။ ရရှိနိုင်မှုနှင့် သင့်တော်သော ဈေးနှုန်းကို ပြန်လည်ဆွေးနွေးပေးပါမည်။</p><a href="https://wa.me/60163449730?text=Hello%20BaganNet%2C%20I%20want%20to%20plan%20a%20tour.%20မင်္ဂလာပါ%20BaganNet%2C%20ခရီးစဉ်%20စီစဉ်လိုပါသည်။">WhatsApp Booking Enquiry / WhatsApp မှ စုံစမ်းရန်</a></div>
+<p class="flight-small">Tour prices and availability depend on destination, season, group size and selected services. A booking is confirmed only after arrangements and payment are verified.<br/>ခရီးစဉ်ဈေးနှုန်းနှင့် နေရာရရှိမှုသည် သွားမည့်ဒေသ၊ ရာသီ၊ လူဦးရေနှင့် ဝန်ဆောင်မှုအမျိုးအစားအပေါ် မူတည်ပါသည်။ အစီအစဉ်နှင့် ငွေပေးချေမှု အတည်ပြုပြီးမှသာ Booking အတည်ဖြစ်ပါသည်။</p>
 </section>
 ):(<><p>{data[2]}</p>{data[3]&&<div class="notice"><b>Fees & costs</b><p>{data[3]}</p></div>}<div class="action-row"><a class="gold-btn" href="https://wa.me/60163449730">WhatsApp enquiry ↗</a><a class="outline-btn" href="/contact">Contact details</a></div><p class="disclaimer">Information is general and may change. Please verify current requirements, fees and eligibility with the relevant official authority before applying.</p></>)}</article>
 {key==="airticket"&&<script is:inline>
