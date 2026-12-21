@@ -3,7 +3,7 @@ export const prerender = true;
 
 export function getStaticPaths() {
   const services = [
-    { slug: "air-tickets", title: "Air Tickets", description: "Flight enquiries and booking assistance.", body: "Contact our team with your departure city, destination, preferred travel dates and passenger count. Availability and fares are confirmed by the relevant airline or booking provider." },
+    { slug: "air-tickets", title: "Air Tickets", description: "Search your trip and send a flight booking request to BaganNet.", body: "Share your route and travel dates. Our team will check the available options and contact you to confirm the fare and next steps." },
     { slug: "tours", title: "Tours & Travel", description: "Travel enquiries for Bagan and other destinations.", body: "Tell us your destination, travel dates, group size and interests. Itinerary options and availability can then be discussed with our team." },
     { slug: "visa-pass", title: "Visa & Pass Information", description: "General information and enquiry support.", body: "Visa and pass requirements are set by the relevant authorities and may change. We can discuss general enquiry options, but eligibility and approvals are decided only by the authorities." },
     { slug: "passport", title: "Passport Services", description: "Enquiries about passport-related assistance.", body: "Contact our team to ask about the general process and current availability. Passport issuance and decisions remain with the relevant government authority." }
@@ -16,5 +16,132 @@ export function getStaticPaths() {
 }
 
 const { service } = Astro.props;
+const isFlights = service.slug === "air-tickets";
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content={service.description}/><title>{service.title} | BaganNet</title><link rel="stylesheet" href="/styles/global.css"/></head><body><header class="site-header"><a class="brand" href="/">BAGAN<span>NET</span></a><nav><a href="/">Home</a><a href="/contact">Contact</a><a class="lang" href="/my">မြန်မာ</a></nav></header><main class="section legal"><p class="eyebrow">BAGANNET SERVICES</p><h1>{service.title}</h1><p>{service.description}</p><p>{service.body}</p><a class="button" href="/contact">Contact our team</a><p class="small-muted">Service availability, requirements, prices and outcomes must be confirmed before making arrangements.</p></main><footer><span>© {new Date().getFullYear()} BaganNet</span><a href="/legal">Legal information</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={service.description} />
+  <title>{service.title} | BaganNet</title>
+  <link rel="stylesheet" href="/styles/global.css" />
+  {isFlights && <style>
+    .flight-page{background:#f3f5f7;min-height:75vh;padding:42px 6vw 80px}
+    .flight-wrap{max-width:1080px;margin:0 auto}
+    .flight-heading{text-align:center;margin:0 auto 28px}
+    .flight-heading h1{font-size:clamp(2rem,4vw,3rem);margin:8px 0;color:#17251f}
+    .flight-heading p{color:#65716a}
+    .flight-panel{background:#fff;border:1px solid #e4e8e5;border-radius:16px;padding:clamp(20px,4vw,38px);box-shadow:0 12px 38px #17251f0d}
+    .trip-types{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:24px;color:#34433b;font-weight:600}
+    .flight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .flight-field{display:grid;gap:7px;margin-bottom:16px}
+    .flight-field label{font-size:.82rem;font-weight:700;color:#526057}
+    .flight-field input,.flight-field select,.flight-field textarea{width:100%;min-height:49px;padding:12px 13px;border:1px solid #d8dfda;border-radius:8px;background:#fff;color:#1e2b24;font:inherit}
+    .flight-field input:focus,.flight-field select:focus,.flight-field textarea:focus{outline:2px solid #d6b46a;border-color:#b48c43}
+    .flight-span-2{grid-column:span 2}
+    .flight-section-title{font-size:1.05rem;margin:26px 0 16px;color:#1e3028}
+    .flight-submit{border:0;border-radius:8px;background:#1e3028;color:#fff;padding:15px 24px;font:inherit;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
+    .flight-submit:hover{background:#30483c}
+    .flight-note{font-size:.82rem;line-height:1.7;color:#707b73;margin-top:18px}
+    .flight-contact{text-align:center;margin-top:22px;color:#667169;font-size:.9rem}
+    .flight-contact a{color:#8b6a2f;font-weight:700}
+    @media(max-width:700px){.flight-page{padding:30px 5vw 55px}.flight-grid{grid-template-columns:1fr 1fr}.flight-span-2{grid-column:span 2}}
+    @media(max-width:430px){.flight-grid{grid-template-columns:1fr}.flight-span-2{grid-column:span 1}.flight-panel{padding:18px}}
+  </style>}
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">BAGAN<span>NET</span></a>
+    <nav><a href="/">Home</a><a href="/#services">Services</a><a href="/contact">Contact</a><a class="lang" href="/my">မြန်မာ</a></nav>
+  </header>
+  {isFlights ? (
+    <main class="flight-page">
+      <div class="flight-wrap">
+        <div class="flight-heading">
+          <p class="eyebrow">BAGANNET FLIGHT DESK</p>
+          <h1>Where would you like to fly?</h1>
+          <p>Send your flight details. Our team will contact you with available options and a fare quotation.</p>
+        </div>
+        <form class="flight-panel" id="flight-request">
+          <div class="trip-types">
+            <label><input type="radio" name="tripType" value="Return" checked /> Return</label>
+            <label><input type="radio" name="tripType" value="One way" /> One way</label>
+            <label><input type="radio" name="tripType" value="Multi-city" /> Multi-city / Other</label>
+          </div>
+          <div class="flight-grid">
+            <div class="flight-field"><label for="origin">From</label><input id="origin" name="origin" placeholder="City or airport" required /></div>
+            <div class="flight-field"><label for="destination">To</label><input id="destination" name="destination" placeholder="City or airport" required /></div>
+            <div class="flight-field"><label for="depart">Departure date</label><input id="depart" name="depart" type="date" required /></div>
+            <div class="flight-field" id="return-field"><label for="return">Return date</label><input id="return" name="return" type="date" /></div>
+            <div class="flight-field"><label for="adults">Adults (12+)</label><select id="adults" name="adults"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+            <div class="flight-field"><label for="children">Children (2–11)</label><select id="children" name="children"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+            <div class="flight-field"><label for="infants">Infants (under 2)</label><select id="infants" name="infants"><option>0</option><option>1</option><option>2</option></select></div>
+            <div class="flight-field"><label for="cabin">Cabin class</label><select id="cabin" name="cabin"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select></div>
+          </div>
+          <h2 class="flight-section-title">Your contact details</h2>
+          <div class="flight-grid">
+            <div class="flight-field"><label for="customer">Full name</label><input id="customer" name="customer" autocomplete="name" required /></div>
+            <div class="flight-field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="flight-field"><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" required /></div>
+            <div class="flight-field"><label for="airline">Preferred airline (optional)</label><input id="airline" name="airline" placeholder="Any airline" /></div>
+            <div class="flight-field flight-span-2"><label for="notes">Additional requests (optional)</label><textarea id="notes" name="notes" rows="3" placeholder="Preferred flight time or other requests"></textarea></div>
+          </div>
+          <button class="flight-submit" type="submit">Send flight booking request</button>
+          <p class="flight-note">This is a booking enquiry, not a confirmed reservation or ticket. BaganNet will check availability and contact you with a quotation. Do not enter passport numbers, payment card details or other sensitive identity information in this form.</p>
+        </form>
+        <p class="flight-contact">Need help? Email <a href="mailto:contact@baganet.online">contact@baganet.online</a></p>
+      </div>
+    </main>
+    <script is:inline>
+      const flightForm = document.getElementById('flight-request');
+      const tripRadios = document.querySelectorAll('input[name="tripType"]');
+      const returnField = document.getElementById('return-field');
+      const returnInput = document.getElementById('return');
+      tripRadios.forEach((radio) => radio.addEventListener('change', () => {
+        const isReturn = document.querySelector('input[name="tripType"]:checked').value === 'Return';
+        returnField.hidden = !isReturn;
+        returnInput.required = isReturn;
+      }));
+      flightForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!flightForm.reportValidity()) return;
+        const data = new FormData(flightForm);
+        const subject = 'BaganNet Flight Booking Request';
+        const lines = [
+          'New flight booking request',
+          '',
+          'Trip type: ' + data.get('tripType'),
+          'From: ' + data.get('origin'),
+          'To: ' + data.get('destination'),
+          'Departure: ' + data.get('depart'),
+          'Return: ' + (data.get('return') || 'Not applicable'),
+          'Adults: ' + data.get('adults'),
+          'Children: ' + data.get('children'),
+          'Infants: ' + data.get('infants'),
+          'Cabin: ' + data.get('cabin'),
+          'Preferred airline: ' + (data.get('airline') || 'No preference'),
+          '',
+          'Customer name: ' + data.get('customer'),
+          'Customer email: ' + data.get('email'),
+          'Phone / WhatsApp: ' + data.get('phone'),
+          'Additional requests: ' + (data.get('notes') || 'None'),
+          '',
+          'Please contact the customer with availability and fare details.'
+        ];
+        window.location.href = 'mailto:contact@baganet.online?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      });
+    </script>
+  ) : (
+    <main class="section legal">
+      <p class="eyebrow">BAGANNET SERVICES</p>
+      <h1>{service.title}</h1>
+      <p>{service.description}</p>
+      <p>{service.body}</p>
+      <a class="button" href="/contact">Contact our team</a>
+      <p class="small-muted">Service availability, requirements, prices and outcomes must be confirmed before making arrangements.</p>
+    </main>
+  )}
+  <footer><span>© {new Date().getFullYear()} BaganNet</span><a href="/legal">Legal information</a><a href="mailto:contact@baganet.online">contact@baganet.online</a></footer>
+</body>
+</html>
